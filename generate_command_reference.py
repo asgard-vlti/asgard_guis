@@ -51,7 +51,7 @@ class Command:
 @dataclass(frozen=True)
 class Server:
     name: str
-    source: Path | None
+    source: Path
     protocol: str
     commands: tuple[Command, ...]
 
@@ -145,6 +145,16 @@ COMMANDER_SOURCES = (
         "Heimdallr",
         Path("dcs/heimdallr/heimdallr.cpp"),
         (Path("dcs/heimdallr/heimdallr.h"),),
+    ),
+    (
+        "Baldr tip/tilt server (BTT)",
+        Path("dcs/baldr_tt/baldr_tt.cpp"),
+        (),
+    ),
+    (
+        "Baldr standard server (baldr_jcr)",
+        Path("dcs/baldr_jcr/baldr.cpp"),
+        (Path("dcs/baldr_jcr/baldr.h"),),
     ),
 )
 
@@ -424,14 +434,25 @@ def _extract_commander_commands(
 ) -> tuple[Command, ...]:
     source = source_path.read_text(encoding="utf-8")
     masked_source = _mask_cpp_comments(source)
-    supplemental_sources = [
-        (path.read_text(encoding="utf-8"), path) for path in signature_sources
-    ]
-    registration_pattern = re.compile(r"\bm\s*\.\s*def\s*\(")
+    supplemental_sources = []
+    for path in signature_sources:
+        header = path.read_text(encoding="utf-8").replace("\\\n", "\n")
+        supplemental_sources.append((header, _mask_cpp_comments(header)))
+    # Baldr defines its FITS readers using a token-pasted function name in baldr.h.
+    baldr_readers = {
+        f"read_{param}": param
+        for param in re.findall(
+            r"(?m)^\s*DEF_READ_CTRL_PARAM\(\s*(\w+)\s*,", masked_source
+        )
+    }
+    registration_pattern = re.compile(
+        r"(?:^[ \t]*#if[ \t]+(?P<guard>[^\n]+)\n\s*)?(?P<registration>\bm\s*\.\s*def\s*\()",
+        re.MULTILINE,
+    )
     commands: list[Command] = []
 
     for match in registration_pattern.finditer(masked_source):
-        opening = masked_source.find("(", match.start())
+        opening = match.end() - 1
         closing = _matching_delimiter(masked_source, opening, "(", ")")
         raw_arguments = _split_cpp_arguments(masked_source[opening + 1 : closing])
         if len(raw_arguments) < 2:
@@ -461,21 +482,22 @@ def _extract_commander_commands(
             )
 
         callable_name = _callable_name(raw_arguments[1])
+        reader_param = baldr_readers.get(callable_name)
         signature = (
             _find_cpp_function_signature(source, masked_source, callable_name)
             if callable_name
             else None
         )
         if callable_name and signature is None:
-            for supplemental_source, _ in supplemental_sources:
+            for supplemental_source, masked_header in supplemental_sources:
                 signature = _find_cpp_function_signature(
                     supplemental_source,
-                    _mask_cpp_comments(supplemental_source),
-                    callable_name,
+                    masked_header,
+                    "read_##PARAM_NAME" if reader_param else callable_name,
                 )
                 if signature is not None:
                     break
-        if callable_name and signature is None and not named_arguments:
+        if callable_name and signature is None and (reader_param or not named_arguments):
             raise ExtractionError(
                 f"Could not find the signature of {callable_name!r}, registered as {name!r} in {source_path}"
             )
@@ -484,6 +506,12 @@ def _extract_commander_commands(
             ("unknown",) * len(named_arguments),
             "unknown",
         )
+        if reader_param and not parameter_types:
+            # Commander resizes registration metadata to the callable's arity.
+            named_arguments = []
+            description += f". Loads `$BALDR_ROOT/B<beam>_{reader_param}.fits`."
+        if guard := match.group("guard"):
+            description += f" Available when built with `{guard.strip()}`."
         if named_arguments and len(named_arguments) != len(parameter_types):
             raise ExtractionError(
                 f"Argument count mismatch for {name!r}: metadata has {len(named_arguments)}, "
@@ -512,7 +540,7 @@ def _extract_commander_commands(
                 description=description.strip(),
                 arguments=command_arguments,
                 return_type=return_type,
-                source_line=source.count("\n", 0, match.start()) + 1,
+                source_line=source.count("\n", 0, match.start("registration")) + 1,
             )
         )
 
@@ -777,17 +805,6 @@ def _render_command_details(command: Command, protocol: str) -> list[str]:
 
 def _render_server(server: Server, output_path: Path) -> list[str]:
     lines = [f"## {server.name}", ""]
-    if server.source is None:
-        lines.extend(
-            [
-                "Baldr commands are intentionally excluded for now.",
-                "",
-                "_No commands documented._",
-                "",
-            ]
-        )
-        return lines
-
     source_link = _source_link(output_path, server.source)
     lines.extend(
         [
@@ -877,14 +894,6 @@ def _load_servers() -> tuple[Server, ...]:
             source=MDS_SOURCE,
             protocol="MDS custom text protocol",
             commands=_extract_mds_commands(MDS_SOURCE),
-        )
-    )
-    servers.append(
-        Server(
-            name="Baldr",
-            source=None,
-            protocol="Not documented",
-            commands=(),
         )
     )
     return tuple(servers)

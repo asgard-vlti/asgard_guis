@@ -1625,6 +1625,1050 @@ _No arguments._
 | --- | --- |
 | `void` | — |
 
+## Baldr tip/tilt server (BTT)
+
+Source: [`dcs/baldr_tt/baldr_tt.cpp`](../../dcs/baldr_tt/baldr_tt.cpp)
+
+Protocol: Commander. Commands documented: 27.
+
+Arguments are shown in the positional JSON array accepted by Commander. Names such as `arg_0` match Commander's generated argument names.
+
+### Quick reference
+
+| Command | Invocation | Description |
+| --- | --- | --- |
+| `arguments` | `arguments [name: std::string]` | Return argument metadata for one command. |
+| `auto_coupling` | `auto_coupling [scale: double = 1.0]` | Set the tip/tilt coupling terms based on observed tilt |
+| `badpix` | `badpix [x: std::vector<int> = std::vector<int>(), y: std::vector<int> = std::vector<int>()]` | Set the bad pixels |
+| `command_names` | `command_names` | List all available command names. |
+| `description` | `description [name: std::string]` | Describe one command, including its signature. |
+| `flux_threshold` | `flux_threshold [value: double = 100.0]` | Set flux threshold |
+| `focamp` | `focamp [focus: double = 0.0]` | Set the amplitude of the focus term |
+| `focoff` | `focoff [offset: double = 0.0]` | Set the focus offset |
+| `help` | `help` | List every command and its description. |
+| `hog` | `hog [gain: double = 0.0]` | Set the high-order gain for the servo loop |
+| `hol` | `hol [gain: double = 0.01]` | Set the high-order leak term |
+| `peak` | `peak` | Find the current peak pixel in the average image |
+| `poke` | `poke [mode_ix: int = 0, amplitude: double = 0.1]` | Poke the DM with a given mode and amplitude |
+| `pxy` | `pxy [px: int = 15, py: int = 15]` | Set the origin pixels for tip/tilt |
+| `recon` | `recon [filename: std::string = "recon.fits"]` | Load a reconstructor from a fits file |
+| `return_type` | `return_type [name: std::string]` | Return the result type for one command. |
+| `servo` | `servo [mode: std::string = "off"]` | Set the servo mode |
+| `set_coupling` | `set_coupling [ttx_coupling: double = 0.0, tty_coupling: double = 0.0]` | Set the tip/tilt coupling terms |
+| `settings` | `settings` | Get current system settings |
+| `signature` | `signature [name: std::string]` | Return the arguments and return type for one command. |
+| `status` | `status` | Get the status of the system |
+| `stop_clear_dm` | `stop_clear_dm` | Stop the TT servo and clear its two DM channels |
+| `ttg` | `ttg [gain: double = 0.0]` | Set the tip/tilt gain for the servo loop |
+| `ttl` | `ttl [gain: double = 0.01]` | Set the tip/tilt leak term |
+| `ttmet` | `ttmet [last_cnt: unsigned int = 0]` | Get the saved tip/tilt metrology |
+| `tto` | `tto [tx: double = 0, ty: double = 0]` | Set tip/tilt offsets |
+| `zero_tt` | `zero_tt` | Zero tip/tilt based on current image position |
+
+### Command details
+
+#### `arguments`
+
+Return argument metadata for one command.
+
+**Invocation:** `arguments [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to inspect. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `JSON` | — |
+
+#### `auto_coupling`
+
+Set the tip/tilt coupling terms based on observed tilt
+
+**Invocation:** `auto_coupling [scale: double = 1.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scale` | `double` | `1.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `badpix`
+
+Set the bad pixels
+
+**Invocation:** `badpix [x: std::vector<int> = std::vector<int>(), y: std::vector<int> = std::vector<int>()]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `x` | `std::vector<int>` | `std::vector<int>()` | — |
+| `y` | `std::vector<int>` | `std::vector<int>()` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::string` | — |
+
+#### `command_names`
+
+List all available command names.
+
+**Invocation:** `command_names`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::vector<std::string>` | — |
+
+#### `description`
+
+Describe one command, including its signature.
+
+**Invocation:** `description [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to describe. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::string` | — |
+
+#### `flux_threshold`
+
+Set flux threshold
+
+**Invocation:** `flux_threshold [value: double = 100.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `double` | `100.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `focamp`
+
+Set the amplitude of the focus term
+
+**Invocation:** `focamp [focus: double = 0.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `focus` | `double` | `0.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `focoff`
+
+Set the focus offset
+
+**Invocation:** `focoff [offset: double = 0.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `offset` | `double` | `0.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `help`
+
+List every command and its description.
+
+**Invocation:** `help`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::string` | — |
+
+#### `hog`
+
+Set the high-order gain for the servo loop
+
+**Invocation:** `hog [gain: double = 0.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gain` | `double` | `0.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `hol`
+
+Set the high-order leak term
+
+**Invocation:** `hol [gain: double = 0.01]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gain` | `double` | `0.01` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `peak`
+
+Find the current peak pixel in the average image
+
+**Invocation:** `peak`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Peak` | — |
+
+#### `poke`
+
+Poke the DM with a given mode and amplitude
+
+**Invocation:** `poke [mode_ix: int = 0, amplitude: double = 0.1]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode_ix` | `int` | `0` | — |
+| `amplitude` | `double` | `0.1` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `ImAvgs` | — |
+
+#### `pxy`
+
+Set the origin pixels for tip/tilt
+
+**Invocation:** `pxy [px: int = 15, py: int = 15]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `px` | `int` | `15` | — |
+| `py` | `int` | `15` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `recon`
+
+Load a reconstructor from a fits file
+
+**Invocation:** `recon [filename: std::string = "recon.fits"]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `filename` | `std::string` | `"recon.fits"` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `bool` | — |
+
+#### `return_type`
+
+Return the result type for one command.
+
+**Invocation:** `return_type [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to inspect. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `JSON` | — |
+
+#### `servo`
+
+Set the servo mode
+
+**Invocation:** `servo [mode: std::string = "off"]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `std::string` | `"off"` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `set_coupling`
+
+Set the tip/tilt coupling terms
+
+**Invocation:** `set_coupling [ttx_coupling: double = 0.0, tty_coupling: double = 0.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ttx_coupling` | `double` | `0.0` | — |
+| `tty_coupling` | `double` | `0.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `settings`
+
+Get current system settings
+
+**Invocation:** `settings`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Settings` | — |
+
+#### `signature`
+
+Return the arguments and return type for one command.
+
+**Invocation:** `signature [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to inspect. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `JSON` | — |
+
+#### `status`
+
+Get the status of the system
+
+**Invocation:** `status`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Status` | — |
+
+#### `stop_clear_dm`
+
+Stop the TT servo and clear its two DM channels
+
+**Invocation:** `stop_clear_dm`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `bool` | — |
+
+#### `ttg`
+
+Set the tip/tilt gain for the servo loop
+
+**Invocation:** `ttg [gain: double = 0.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gain` | `double` | `0.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `ttl`
+
+Set the tip/tilt leak term
+
+**Invocation:** `ttl [gain: double = 0.01]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gain` | `double` | `0.01` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `ttmet`
+
+Get the saved tip/tilt metrology
+
+**Invocation:** `ttmet [last_cnt: unsigned int = 0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `last_cnt` | `unsigned int` | `0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `TTMet` | — |
+
+#### `tto`
+
+Set tip/tilt offsets
+
+**Invocation:** `tto [tx: double = 0, ty: double = 0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tx` | `double` | `0` | — |
+| `ty` | `double` | `0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+#### `zero_tt`
+
+Zero tip/tilt based on current image position
+
+**Invocation:** `zero_tt`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `void` | — |
+
+## Baldr standard server (baldr_jcr)
+
+Source: [`dcs/baldr_jcr/baldr.cpp`](../../dcs/baldr_jcr/baldr.cpp)
+
+Protocol: Commander. Commands documented: 29.
+
+Arguments are shown in the positional JSON array accepted by Commander. Names such as `arg_0` match Commander's generated argument names.
+
+### Quick reference
+
+| Command | Invocation | Description |
+| --- | --- | --- |
+| `arguments` | `arguments [name: std::string]` | Return argument metadata for one command. |
+| `com_dist_buffer` | `com_dist_buffer` | Read com_dist_buffer from file. Loads `$BALDR_ROOT/B<beam>_com_dist_buffer.fits`. Available when built with `DIST_LEN > 0`. |
+| `com_max` | `com_max` | Read com_max from file. Loads `$BALDR_ROOT/B<beam>_com_max.fits`. |
+| `com_min` | `com_min` | Read com_min from file. Loads `$BALDR_ROOT/B<beam>_com_min.fits`. |
+| `command_names` | `command_names` | List all available command names. |
+| `description` | `description [name: std::string]` | Describe one command, including its signature. |
+| `filter_coeff_in` | `filter_coeff_in` | Read filter_coeff_in from file. Loads `$BALDR_ROOT/B<beam>_filter_coeff_in.fits`. |
+| `filter_coeff_out` | `filter_coeff_out` | Read filter_coeff_out from file. Loads `$BALDR_ROOT/B<beam>_filter_coeff_out.fits`. |
+| `flux_mask` | `flux_mask` | Read flux_mask from file. Loads `$BALDR_ROOT/B<beam>_flux_mask.fits`. |
+| `flux_threshold` | `flux_threshold [value: double = 100.0]` | Set flux threshold |
+| `help` | `help` | List every command and its description. |
+| `meas` | `meas` | Read meas_norm in Base64 encoding |
+| `meas_offset_0` | `meas_offset_0` | Read meas_offset_0 from file. Loads `$BALDR_ROOT/B<beam>_meas_offset_0.fits`. |
+| `meas_offset_1` | `meas_offset_1` | Read meas_offset_1 from file. Loads `$BALDR_ROOT/B<beam>_meas_offset_1.fits`. |
+| `meas_offset_interp` | `meas_offset_interp [value: double = 0.0]` | Set offset interpolation |
+| `meas_to_mode` | `meas_to_mode` | Read meas_to_mode from file. Loads `$BALDR_ROOT/B<beam>_meas_to_mode.fits`. |
+| `mode` | `mode` | Read mode_filt in Base64 encoding |
+| `mode_max` | `mode_max` | Read mode_max from file. Loads `$BALDR_ROOT/B<beam>_mode_max.fits`. |
+| `mode_min` | `mode_min` | Read mode_min from file. Loads `$BALDR_ROOT/B<beam>_mode_min.fits`. |
+| `mode_offset` | `mode_offset` | Read mode_offset from file. Loads `$BALDR_ROOT/B<beam>_mode_offset.fits`. |
+| `mode_to_com` | `mode_to_com` | Read mode_to_com from file. Loads `$BALDR_ROOT/B<beam>_mode_to_com.fits`. |
+| `pxy` | `pxy [px: size_t = 15, py: size_t = 15]` | Set the origin pixels |
+| `reset` | `reset` | Reset the ctrl internal parameters |
+| `return_type` | `return_type [name: std::string]` | Return the result type for one command. |
+| `servo` | `servo [mode: std::string = "off"]` | Set the servo mode |
+| `settings` | `settings` | Get current system settings |
+| `signature` | `signature [name: std::string]` | Return the arguments and return type for one command. |
+| `status` | `status` | Get the status of the system |
+| `strehl_mask` | `strehl_mask` | Read strehl_mask from file. Loads `$BALDR_ROOT/B<beam>_strehl_mask.fits`. |
+
+### Command details
+
+#### `arguments`
+
+Return argument metadata for one command.
+
+**Invocation:** `arguments [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to inspect. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `JSON` | — |
+
+#### `com_dist_buffer`
+
+Read com_dist_buffer from file. Loads `$BALDR_ROOT/B<beam>_com_dist_buffer.fits`. Available when built with `DIST_LEN > 0`.
+
+**Invocation:** `com_dist_buffer`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `com_max`
+
+Read com_max from file. Loads `$BALDR_ROOT/B<beam>_com_max.fits`.
+
+**Invocation:** `com_max`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `com_min`
+
+Read com_min from file. Loads `$BALDR_ROOT/B<beam>_com_min.fits`.
+
+**Invocation:** `com_min`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `command_names`
+
+List all available command names.
+
+**Invocation:** `command_names`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::vector<std::string>` | — |
+
+#### `description`
+
+Describe one command, including its signature.
+
+**Invocation:** `description [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to describe. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::string` | — |
+
+#### `filter_coeff_in`
+
+Read filter_coeff_in from file. Loads `$BALDR_ROOT/B<beam>_filter_coeff_in.fits`.
+
+**Invocation:** `filter_coeff_in`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `filter_coeff_out`
+
+Read filter_coeff_out from file. Loads `$BALDR_ROOT/B<beam>_filter_coeff_out.fits`.
+
+**Invocation:** `filter_coeff_out`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `flux_mask`
+
+Read flux_mask from file. Loads `$BALDR_ROOT/B<beam>_flux_mask.fits`.
+
+**Invocation:** `flux_mask`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `flux_threshold`
+
+Set flux threshold
+
+**Invocation:** `flux_threshold [value: double = 100.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `double` | `100.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `help`
+
+List every command and its description.
+
+**Invocation:** `help`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `std::string` | — |
+
+#### `meas`
+
+Read meas_norm in Base64 encoding
+
+**Invocation:** `meas`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `meas_offset_0`
+
+Read meas_offset_0 from file. Loads `$BALDR_ROOT/B<beam>_meas_offset_0.fits`.
+
+**Invocation:** `meas_offset_0`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `meas_offset_1`
+
+Read meas_offset_1 from file. Loads `$BALDR_ROOT/B<beam>_meas_offset_1.fits`.
+
+**Invocation:** `meas_offset_1`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `meas_offset_interp`
+
+Set offset interpolation
+
+**Invocation:** `meas_offset_interp [value: double = 0.0]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `double` | `0.0` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `meas_to_mode`
+
+Read meas_to_mode from file. Loads `$BALDR_ROOT/B<beam>_meas_to_mode.fits`.
+
+**Invocation:** `meas_to_mode`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `mode`
+
+Read mode_filt in Base64 encoding
+
+**Invocation:** `mode`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `mode_max`
+
+Read mode_max from file. Loads `$BALDR_ROOT/B<beam>_mode_max.fits`.
+
+**Invocation:** `mode_max`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `mode_min`
+
+Read mode_min from file. Loads `$BALDR_ROOT/B<beam>_mode_min.fits`.
+
+**Invocation:** `mode_min`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `mode_offset`
+
+Read mode_offset from file. Loads `$BALDR_ROOT/B<beam>_mode_offset.fits`.
+
+**Invocation:** `mode_offset`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `mode_to_com`
+
+Read mode_to_com from file. Loads `$BALDR_ROOT/B<beam>_mode_to_com.fits`.
+
+**Invocation:** `mode_to_com`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `pxy`
+
+Set the origin pixels
+
+**Invocation:** `pxy [px: size_t = 15, py: size_t = 15]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `px` | `size_t` | `15` | — |
+| `py` | `size_t` | `15` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `reset`
+
+Reset the ctrl internal parameters
+
+**Invocation:** `reset`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `return_type`
+
+Return the result type for one command.
+
+**Invocation:** `return_type [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to inspect. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `JSON` | — |
+
+#### `servo`
+
+Set the servo mode
+
+**Invocation:** `servo [mode: std::string = "off"]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `std::string` | `"off"` | — |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `settings`
+
+Get current system settings
+
+**Invocation:** `settings`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `signature`
+
+Return the arguments and return type for one command.
+
+**Invocation:** `signature [name: std::string]`
+
+**Arguments**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `std::string` | Required | Name of the command to inspect. |
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `JSON` | — |
+
+#### `status`
+
+Get the status of the system
+
+**Invocation:** `status`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
+#### `strehl_mask`
+
+Read strehl_mask from file. Loads `$BALDR_ROOT/B<beam>_strehl_mask.fits`.
+
+**Invocation:** `strehl_mask`
+
+**Arguments**
+
+_No arguments._
+
+**Output**
+
+| Type | Description |
+| --- | --- |
+| `Result` | — |
+
 ## Multi-device server
 
 Source: [`asgard-alignment/asgard_alignment/MultiDeviceServer.py`](../../asgard-alignment/asgard_alignment/MultiDeviceServer.py)
@@ -2406,9 +3450,3 @@ move tip-tilt stage by n_steps. The step amplitude is a relative measure. The st
 | Type | Description |
 | --- | --- |
 | `str` | Empty response on success; NACK with usage information on error. |
-
-## Baldr
-
-Baldr commands are intentionally excluded for now.
-
-_No commands documented._
